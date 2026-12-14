@@ -5,13 +5,13 @@
 # Это гарантирует, что при смене VPN вы увидите новую локацию с задержкой не более TTL.
 
 CACHE_FILE="/tmp/tmux_location_cache"
-TTL=10   # секунд – можно уменьшить до 5, если нужно ещё быстрее, но учтите лимиты API
+TTL=300   # секунд. Было 10 — при недоступном ip-api.com каждый refresh висел 5 с.
 
 # Функция реального запроса к API
 fetch_location() {
     command -v curl >/dev/null || return 1
     local data
-    data=$(curl -s --max-time 5 http://ip-api.com/json) || return 1
+    data=$(curl -s --max-time 2 http://ip-api.com/json) || return 1
     [[ -z "$data" ]] && return 1
 
     local status
